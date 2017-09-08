@@ -17,6 +17,7 @@ The host mode in `--publish` indicates can be accessed by the host without speci
 
 ### Local dockers with traefik
  **WIP**
+
     docker swarm init --advertise-addr 127.0.0.1
     docker network create --driver=overlay traefik-net
     docker service create \
