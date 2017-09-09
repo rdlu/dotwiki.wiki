@@ -35,6 +35,8 @@ The host mode in `--publish` indicates can be accessed by the host without speci
       --docker.watch \
       --web
 
+`traefik.toml` MUST have a entrypoint defined explicitly, unlike the [sample](https://github.com/containous/traefik/blob/master/traefik.sample.toml) says.
+
     docker service create \
       --name portainer \
       --constraint 'node.role == manager' \
