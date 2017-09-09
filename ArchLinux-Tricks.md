@@ -16,7 +16,6 @@
 The host mode in `--publish` indicates can be accessed by the host without special network rules. Later you can reverse proxy with nginx if you desire.
 
 ### Local dockers with traefik
- **WIP**
 
     docker swarm init --advertise-addr 127.0.0.1
     docker network create --driver=overlay traefik-net
@@ -38,8 +37,8 @@ The host mode in `--publish` indicates can be accessed by the host without speci
       --name portainer \
       --constraint 'node.role == manager' \
       --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
-      --mount type=bind,src=/var/lib/portainer/data,dst=/mnt/container-data/portainer \
-      portainer/portainer \
-      -H unix:///var/run/docker.sock \
+      --mount type=bind,src=/mnt/container-data/portainer,dst=/data \
       --label traefik.port=9000 \
-      --network traefik-net
+      --network traefik-net \
+      portainer/portainer \
+      -H unix:///var/run/docker.sock
