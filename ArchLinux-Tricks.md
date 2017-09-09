@@ -27,6 +27,7 @@ The host mode in `--publish` indicates can be accessed by the host without speci
       --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
       --mount type=bind,source=$PWD/traefik/traefik.toml,target=/traefik.toml \
       --label traefik.port=8080 \
+      traefik.frontend.rule=Host:monitor.localhost
       --network traefik-net \
       traefik \
       --docker \
