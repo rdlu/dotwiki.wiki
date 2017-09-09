@@ -17,8 +17,12 @@ The host mode in `--publish` indicates can be accessed by the host without speci
 
 ### Local dockers with traefik
 
+Go to your containers-data directory of preference (ex: /mnt/containers-data, /var/lib/docker/data)
+
     docker swarm init --advertise-addr 127.0.0.1
     docker network create --driver=overlay traefik-net
+    mkdir traefik
+    curl https://raw.githubusercontent.com/containous/traefik/master/traefik.sample.toml > traefik/traefik.toml
     docker service create \
       --name traefik \
       --constraint=node.role==manager \
