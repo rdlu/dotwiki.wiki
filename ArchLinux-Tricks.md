@@ -39,7 +39,7 @@ The host mode in `--publish` indicates can be accessed by the host without speci
       --name portainer \
       --constraint 'node.role == manager' \
       --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
-      --mount type=bind,src=/mnt/container-data/portainer,dst=/data \
+      --mount type=bind,src=$PWD/portainer,dst=/data \
       --label traefik.port=9000 \
       --network traefik-net \
       portainer/portainer \
