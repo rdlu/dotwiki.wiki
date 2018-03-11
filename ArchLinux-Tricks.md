@@ -50,3 +50,12 @@ Go to your containers-data directory of preference (ex: /mnt/containers-data, /v
       --network traefik-net \
       portainer/portainer \
       -H unix:///var/run/docker.sock
+
+### Ghost Blog
+
+    docker service create \
+                --name ghost \
+                --mount type=bind,src=$PWD/ghost,dst=/var/lib/ghost/content \
+                --label traefik.port=2368 \
+                --network traefik-net \
+                ghost:alpine
