@@ -61,15 +61,15 @@ For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
     GRANT ALL PRIVILEGES ON ghost.* To 'ghost'@'%' IDENTIFIED BY 'ghost123';
     FLUSH PRIVILEGES;
     mkdir ghost
-    docker service create \
-                --name ghost \
-                --mount type=bind,src=$PWD/ghost,dst=/var/lib/ghost/content \
-                --label traefik.port=2368 \
-                --network traefik-net \
-                --link mysql:mysql \
-                -e database__client=mysql \
-                -e database__connection__host=mysql \
-                -e database__connection__user=ghost \
-                -e database__connection__password=ghost123 \
-                -e database__connection__database=ghost \
-                ghost:alpine
+    docker run -d \
+              --name ghost \
+              --mount type=bind,src=$PWD/ghost,dst=/var/lib/ghost/content \
+              --label traefik.port=2368 \
+              --network traefik-net \
+              --link mysql:mysql \
+              -e database__client=mysql \
+              -e database__connection__host=mysql \
+              -e database__connection__user=ghost \
+              -e database__connection__password=ghost123 \
+              -e database__connection__database=ghost \
+              ghost:alpine
