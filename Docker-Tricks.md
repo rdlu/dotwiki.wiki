@@ -68,7 +68,7 @@ Now you can install a compatible mysql client in your host OS.
 
 For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
 
-## Ghost using MySQL above
+## [Ghost](https://ghost.org) using MySQL above
 
 ### Creating database and privileges
     mysql -h 127.0.0.1 -uroot -p
