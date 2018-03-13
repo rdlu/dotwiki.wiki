@@ -56,10 +56,16 @@ Now you can install a compatible mysql client in your host OS.
 For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
 
 ## Ghost using MySQL above
+
+### Creating database and privileges
     mysql -h 127.0.0.1 -uroot -p
     CREATE USER 'ghost'@'%';
     GRANT ALL PRIVILEGES ON ghost.* To 'ghost'@'%' IDENTIFIED BY 'ghost123';
     FLUSH PRIVILEGES;
+
+CTRL-D to disconnect
+
+### Creating the docker instance
     mkdir ghost
     docker run -d \
               --name ghost \
