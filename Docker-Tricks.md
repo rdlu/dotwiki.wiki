@@ -65,7 +65,6 @@ For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
               --name ghost \
               --mount type=bind,src=$PWD/ghost,dst=/var/lib/ghost/content \
               --label traefik.port=2368 \
-              --network traefik-net \
               --link mysql:mysql \
               -e database__client=mysql \
               -e database__connection__host=mysql \
