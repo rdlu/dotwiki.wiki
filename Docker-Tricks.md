@@ -1,7 +1,7 @@
 Base directory for mounting
 
-  mkdir -p ~/Projects/docker
-  cd ~/Projects/docker
+    mkdir -p ~/Projects/docker
+    cd ~/Projects/docker
 
 # Dockers with Proxy
 
