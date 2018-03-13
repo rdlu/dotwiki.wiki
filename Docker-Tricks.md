@@ -10,7 +10,7 @@ Examples:
 * Rails ES gem does not yet support Elasticsearch 6, so I just use an ES 5.6 docker instance
 * ArchLinux is behind versions in certain components (MariaDB 11 is not available, and I need to test some JSON goodies).
 * If everything goes wrong, just remove the fucking docker instance.
-* **I only trust PostgreSQL as host service**, not docker one, using the nice pacman packages that dont break anything :)
+* **I safely trust PostgreSQL as host service**, using the nice pacman packages, dont need docker for trustees :)
 
 
 ### Why don't you use docker compose?
