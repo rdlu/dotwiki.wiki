@@ -49,3 +49,8 @@ You can now use http://portainer.localhost to manage your Docker containers.
       mysql:5.7
 
 *Memory*: Limit memory usage in **bytes**
+
+It **exposes** port 3306 to your host computer (and potentially to your network if your host is not firewalled).
+Now you can install a compatible mysql client in your host OS. 
+
+For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
