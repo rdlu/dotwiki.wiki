@@ -3,6 +3,19 @@ Base directory for mounting
     mkdir -p ~/Projects/docker
     cd ~/Projects/docker
 
+### What this is for?
+
+This is for replacing some system components. Since I use ArchLinux, that is a rolling release, sometimes I need to lock components to the app I developing, or use this machines as a radioactive components that I can just rm later.
+Examples:
+* Rails ES gem does not yet support Elasticsearch 6, so I just use an ES 5.6 docker instance
+* ArchLinux is behind versions in certain components (MariaDB 11 is not available, and I need to test some JSON goodies).
+* If everything goes wrong, just remove the fucking docker instance.
+* I only trust PostgreSQL as host service, not docker one, using the nice pacman packages that dont break anything :)
+
+
+### Why don't you use docker compose?
+My dev environment changes a lot. It is easier to manage some pieces individually. If you do develop a single application at a large time span, you're better off creating composer files and running them.
+
 # Dockers with Proxy
 
 _Considering that $PWD is the base directory_
