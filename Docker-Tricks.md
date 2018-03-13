@@ -78,3 +78,5 @@ CTRL-D to disconnect
               -e database__connection__password=ghost123 \
               -e database__connection__database=ghost \
               ghost:alpine
+
+First time setup will be available at http://ghost.localhost/ghost/ and the blog at http://ghost.localhost/
