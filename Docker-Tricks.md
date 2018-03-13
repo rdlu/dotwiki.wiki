@@ -7,7 +7,7 @@ Base directory for mounting
 
 _Considering that $PWD is the base directory_
 
-## Running Traefik as HTTP Proxy server
+## Running [Traefik](https://traefik.io) as HTTP Proxy server
     mkdir traefik
     curl https://raw.githubusercontent.com/containous/traefik/master/traefik.sample.toml > traefik/traefik.toml
     docker run -d \
