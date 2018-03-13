@@ -22,3 +22,18 @@ _Considering that $PWD is the base directory_
       --docker.domain=localhost \
       --docker.watch \
       --web
+
+You can now use http://monitor.localhost to observe your requests.
+
+## [Portainer](https://portainer.io) as Docker GUI
+
+    mkdir portainer
+    docker run -d \
+      --name portainer \
+      --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
+      --mount type=bind,src=$PWD/portainer,dst=/data \
+      --label traefik.port=9000 \
+      portainer/portainer \
+      -H unix:///var/run/docker.sock
+
+You can now use http://portainer.localhost to manage your Docker containers.
