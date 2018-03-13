@@ -42,6 +42,7 @@ You can now use http://portainer.localhost to manage your Docker containers.
     mkdir mysql
     docker run -d \
       --name mysql \
+      -p 3306:3306 \
       -v $PWD/mysql:/var/lib/mysql \
       -e MYSQL_ROOT_PASSWORD="MY ROOT PASSWORD" \
       --memory 384000000 \
