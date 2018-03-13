@@ -96,6 +96,18 @@ CTRL-D to disconnect
 
 First time setup will be available at http://ghost.localhost/ghost/ and the blog at http://ghost.localhost/
 
+## Elasticsearch 5.6 with memory restrictions
+
+    mkdir elastic5
+    docker run --name elastic5 \
+        -p 9200:9200 -p 9300:9300 \
+        -e discovery.type=single-node \
+        --mount type=bind,src=$PWD/elastic5,dst=/usr/share/elasticsearch/data \
+        -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
+        --label traefik.port=9200 \
+        --memory 536870900 \
+        docker.elastic.co/elasticsearch/elasticsearch:5.6.8
+
 # Other useful dockers
 
 ## Redis
