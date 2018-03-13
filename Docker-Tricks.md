@@ -98,4 +98,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 
 # Other useful dockers
 
-    docker run --name redis -d redis:alpine
+## Redis
+    docker run --name redis -d redis:alpine \
+              --memory 384000000 \
+              --restart unless-stopped
