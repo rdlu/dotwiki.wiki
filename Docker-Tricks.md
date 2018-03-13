@@ -37,3 +37,11 @@ You can now use http://monitor.localhost to observe your requests.
       -H unix:///var/run/docker.sock
 
 You can now use http://portainer.localhost to manage your Docker containers.
+
+## MySQL
+    mkdir mysql
+    docker run -d \
+      --name mysql \
+      --secret mysql-root-pw \
+      -e MYSQL_ROOT_PASSWORD="MYSQL ROOT PASSWORD" \
+      mysql:5.7
