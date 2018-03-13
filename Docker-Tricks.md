@@ -95,3 +95,7 @@ CTRL-D to disconnect
               ghost:alpine
 
 First time setup will be available at http://ghost.localhost/ghost/ and the blog at http://ghost.localhost/
+
+# Other useful dockers
+
+    docker run --name redis -d redis:alpine
