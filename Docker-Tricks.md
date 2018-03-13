@@ -96,6 +96,21 @@ CTRL-D to disconnect
 
 First time setup will be available at http://ghost.localhost/ghost/ and the blog at http://ghost.localhost/
 
+## [Mautic](https://www.mautic.org) using MySQL above
+    mysql -h 127.0.0.1 -uroot -p
+    CREATE USER 'mautic'@'%';
+    GRANT ALL PRIVILEGES ON mautic.* To 'mautic'@'%' IDENTIFIED BY 'mautic123';
+    FLUSH PRIVILEGES;
+
+    docker run -d \
+              --name mautic \
+              --link mysql:mysql \
+              -e MAUTIC_DB_USER=mautic \
+              -e MAUTIC_DB_PASSWORD=mautic123 \
+              --restart unless-stopped \
+              --memory 536870900 \
+              mautic/mautic:fpm
+
 ## Elasticsearch 5.6 with memory restrictions
 
     mkdir elastic5
