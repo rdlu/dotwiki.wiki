@@ -101,5 +101,5 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 ## Redis
     docker run --name redis -d \
               --memory 384000000 \
-              --restart unless-stopped
+              --restart unless-stopped \
               redis:alpine 
