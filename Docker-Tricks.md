@@ -59,6 +59,7 @@ You can now use http://portainer.localhost to manage your Docker containers.
       -v $PWD/mysql:/var/lib/mysql \
       -e MYSQL_ROOT_PASSWORD="MY ROOT PASSWORD" \
       --memory 384000000 \
+      --restart unless-stopped \
       mysql:5.7
 
 *Memory*: Limit memory usage in **bytes**
@@ -90,6 +91,7 @@ CTRL-D to disconnect
               -e database__connection__user=ghost \
               -e database__connection__password=ghost123 \
               -e database__connection__database=ghost \
+              --restart unless-stopped \
               ghost:alpine
 
 First time setup will be available at http://ghost.localhost/ghost/ and the blog at http://ghost.localhost/
