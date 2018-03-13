@@ -5,7 +5,7 @@ Base directory for mounting
 
 ### What this is for?
 
-This is for replacing some system components. Since I use ArchLinux, that is a rolling release, sometimes I need to lock components to the app I developing, or use this machines as a radioactive components that I can just rm later.
+This is for replacing some system components in my development machine. Since I use ArchLinux, that is a rolling release, sometimes I need to lock components to the app I developing, or use this machines as a radioactive components that I can just rm later.
 Examples:
 * Rails ES gem does not yet support Elasticsearch 6, so I just use an ES 5.6 docker instance
 * ArchLinux is behind versions in certain components (MariaDB 11 is not available, and I need to test some JSON goodies).
