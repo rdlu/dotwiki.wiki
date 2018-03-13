@@ -54,3 +54,21 @@ It **exposes** port 3306 to your host computer (and potentially to your network 
 Now you can install a compatible mysql client in your host OS. 
 
 For ArchLinux: `pacman -S percona-server-clients` or `pacman -S mariadb-clients`
+
+## Ghost using MySQL above
+    mysql -h 127.0.0.1 -uroot -p
+    CREATE USER 'ghost'@'%';
+    GRANT ALL PRIVILEGES ON ghost.* To 'ghost'@'%' IDENTIFIED BY 'ghost123';
+    FLUSH PRIVILEGES;
+    mkdir ghost
+    docker service create \
+                --name ghost \
+                --mount type=bind,src=$PWD/ghost,dst=/var/lib/ghost/content \
+                --label traefik.port=2368 \
+                --network traefik-net \
+                -e database__client=mysql
+                -e database__connection__host=mysql
+                -e database__connection__user=ghost
+                -e database__connection__password=ghost123
+                -e database__connection__database=ghost
+                ghost:alpine
