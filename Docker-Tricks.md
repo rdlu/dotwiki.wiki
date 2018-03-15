@@ -91,6 +91,7 @@ CTRL-D to disconnect
               -e database__connection__user=ghost \
               -e database__connection__password=ghost123 \
               -e database__connection__database=ghost \
+              -e url=http://ghost.localhost \
               --restart unless-stopped \
               ghost:alpine
 
