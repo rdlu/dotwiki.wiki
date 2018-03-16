@@ -92,6 +92,15 @@ Now we will install and start the service:
     sudo systemctl start caddy.service
     sudo systemctl enable caddy.service
 
+### Update practices
+Whenever a new caddy version comes, or weekly:
+
+    curl https://getcaddy.com | bash -s personal
+    sudo pkill -USR2 caddy
+
+Automating this is out of this doc scope (tip: CRON)
+
+## Logs
 To follow connection logs on Caddy:
 
     journalctl -f -u caddy.service
