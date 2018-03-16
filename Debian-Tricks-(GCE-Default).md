@@ -18,11 +18,38 @@ DBUS and SETCAP are not installed by default on GCE Debian
     sudo mkdir -p /var/www/ghost
     sudo chown $(whoami): /var/www/ghost
 
-    ghost install --url=https://MYSITE.COM --admin-url=https://ALT.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
+    ghost install --url=https://MYSITE.COM --admin-url=https://ADMIN.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
 
-# Caddy Webserver (WIP)
+# Caddy Webserver
 *Auto HTTPS using Let's Encrypt*
 
+## Caddyfile
+
+First we need to create a Caddyfile, that is a configuration file for Caddy HTTPS Server.
+`nano Caddyfile` or `vim Caddyfile` and paste this:
+
+    MYSITE.COM, ADMIN.MYSITE.COM {  
+      proxy / http://127.0.0.1:2368 {
+        transparent
+        fail_timeout 300s
+        header_upstream X-Forwarded-Ssl on
+      }
+
+      tls ADMINEMAIL@MYSITE.COM
+      log stdout  
+      errors stderr
+      gzip
+    }
+
+    www.MYSITE.COM {
+      redir https://MYSITE.COM
+      tls ADMINEMAIL@MYSITE.COM
+    }
+
+
+Now we will install and start the service:
+
+    curl https://getcaddy.com | bash -s personal
     sudo setcap 'cap_net_bind_service=+ep' /usr/local/bin/caddy
     sudo mkdir /etc/caddy
     sudo chown -R root:www-data /etc/caddy
@@ -41,3 +68,7 @@ DBUS and SETCAP are not installed by default on GCE Debian
     sudo systemctl daemon-reload
     sudo systemctl start caddy.service
     sudo systemctl enable caddy.service
+
+To follow connection logs on Caddy:
+
+    journalctl -f -u caddy.service
