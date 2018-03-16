@@ -10,6 +10,9 @@ DBUS and SETCAP are not installed by default on GCE Debian
 
     sudo apt-get update && sudo apt-get install -y yarn nodejs dbus libcap2-bin
 
+### Update Practices
+`sudo apt update && sudo apt upgrade` weekly
+
 ## Ghost Engine
 
     echo "PATH=$PATH:$HOME/.yarn/bin" >> ~/.bashrc
@@ -20,6 +23,9 @@ DBUS and SETCAP are not installed by default on GCE Debian
     sudo chown $(whoami): /var/www/ghost
 
     ghost install --url=https://MYSITE.COM --admin-url=https://ADMIN.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
+
+### Update Practices
+`ghost update` whenever a new version comes
 
 ## Caddy Webserver
 *Auto HTTPS using Let's Encrypt*
