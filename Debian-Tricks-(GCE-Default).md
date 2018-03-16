@@ -14,7 +14,7 @@
     yarn global add ghost-cli@latest
     sudo rm -rf /var/www/ghost
     sudo mkdir -p /var/www/ghost
-    sudo chown rdlu: /var/www/ghost
+    sudo chown $(whoami): /var/www/ghost
 
     ghost install --url=https://MYSITE.COM --admin-url=https://ALT.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
 
