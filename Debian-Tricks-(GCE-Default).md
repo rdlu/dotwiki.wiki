@@ -1,4 +1,5 @@
-# Node + Yarn + Requisites
+# Configure a Ghost Blog at GCE
+## Node + Yarn + Requisites
 DBUS and SETCAP are not installed by default on GCE Debian
 
     curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
@@ -9,7 +10,7 @@ DBUS and SETCAP are not installed by default on GCE Debian
 
     sudo apt-get update && sudo apt-get install -y yarn nodejs dbus libcap2-bin
 
-# Ghost Blog (WIP)
+## Ghost Engine
 
     echo "PATH=$PATH:$HOME/.yarn/bin" >> ~/.bashrc
     source ~/.bashrc
@@ -20,15 +21,16 @@ DBUS and SETCAP are not installed by default on GCE Debian
 
     ghost install --url=https://MYSITE.COM --admin-url=https://ADMIN.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
 
-# Caddy Webserver
+## Caddy Webserver
 *Auto HTTPS using Let's Encrypt*
 
-## Caddyfile
+### Caddyfile
 
 First we need to create a Caddyfile, that is a configuration file for Caddy HTTPS Server.
 `nano Caddyfile` or `vim Caddyfile` and paste this:
 
-    MYSITE.COM, ADMIN.MYSITE.COM {  
+    MYSITE.COM {
+      status 404 /ghost
       proxy / http://127.0.0.1:2368 {
         transparent
         fail_timeout 300s
@@ -36,8 +38,17 @@ First we need to create a Caddyfile, that is a configuration file for Caddy HTTP
       }
 
       tls ADMINEMAIL@MYSITE.COM
-      log stdout  
-      errors stderr
+      gzip
+    }
+
+    ADMIN.MYSITE.COM {
+      status 404 //
+      proxy / http://127.0.0.1:2368/ {
+        transparent
+        fail_timeout 300s
+        header_upstream X-Forwarded-Ssl on
+      }
+      tls ADMINEMAIL@MYSITE.COM
       gzip
     }
 
@@ -46,9 +57,13 @@ First we need to create a Caddyfile, that is a configuration file for Caddy HTTP
       tls ADMINEMAIL@MYSITE.COM
     }
 
-Obviously modify to your site settings
+Obviously modify to your site settings.
 
-## Installation
+I separated the admin site for hardening access. It has stricter rules at Cloudflare Edge.
+The `ADMIN` is some long string (kind of phrase password). It can make life harder for bots. 
+Plus with stricter rules at my Cloudflare Edge for these bots (for instance, mandatory Captcha thoughter rate limits), it will not eat Network Fees from Google Cloud (or whatever you are using).
+
+### Installation
 Now we will install and start the service:
 
     curl https://getcaddy.com | bash -s personal
