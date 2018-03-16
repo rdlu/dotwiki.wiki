@@ -40,3 +40,4 @@ DBUS and SETCAP are not installed by default on GCE Debian
     sudo chmod 644 /etc/systemd/system/caddy.service
     sudo systemctl daemon-reload
     sudo systemctl start caddy.service
+    sudo systemctl enable caddy.service
