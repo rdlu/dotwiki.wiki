@@ -20,5 +20,23 @@ DBUS and SETCAP are not installed by default on GCE Debian
 
     ghost install --url=https://MYSITE.COM --admin-url=https://ALT.MYSITE.COM --db=sqlite3 --mail=SMTP --mailservice=Mailgun --mailuser=postmaster@MYSITE.COM --mailpass=MAILGUN_SMTP_PW --no-stack --no-setup-ssl --no-prompt -d /var/www/ghost
 
+# Caddy Webserver (WIP)
+*Auto HTTPS using Let's Encrypt*
 
-### Troubleshooting permissions after theme install
+    sudo setcap 'cap_net_bind_service=+ep' /usr/local/bin/caddy
+    sudo mkdir /etc/caddy
+    sudo chown -R root:www-data /etc/caddy
+    sudo mkdir /etc/ssl/caddy
+    sudo chown -R root:www-data /etc/ssl/caddy
+    sudo chmod 0770 /etc/ssl/caddy
+    sudo cp ~/Caddyfile /etc/caddy/
+    sudo chown www-data:www-data /etc/caddy/Caddyfile
+    sudo chmod 444 /etc/caddy/Caddyfile
+    sudo chown www-data:www-data /var/www
+    sudo chmod 555 /var/www
+    wget https://raw.githubusercontent.com/mholt/caddy/master/dist/init/linux-systemd/caddy.service
+    sudo cp caddy.service /etc/systemd/system/
+    sudo chown root:root /etc/systemd/system/caddy.service
+    sudo chmod 644 /etc/systemd/system/caddy.service
+    sudo systemctl daemon-reload
+    sudo systemctl start caddy.service
