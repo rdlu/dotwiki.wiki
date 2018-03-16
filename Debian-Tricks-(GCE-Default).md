@@ -74,4 +74,5 @@ To follow connection logs on Caddy:
     journalctl -f -u caddy.service
 
 Or requests at node server:
+
     journalctl -f -u ghost_MYSITE.service
