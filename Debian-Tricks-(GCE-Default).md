@@ -46,7 +46,9 @@ First we need to create a Caddyfile, that is a configuration file for Caddy HTTP
       tls ADMINEMAIL@MYSITE.COM
     }
 
+Obviously modify to your site settings
 
+## Installation
 Now we will install and start the service:
 
     curl https://getcaddy.com | bash -s personal
