@@ -132,3 +132,11 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
               --memory 384000000 \
               --restart unless-stopped \
               redis:alpine 
+
+## Kibana with proxy
+
+    docker run --name kibana5 \
+        --link elastic5:elasticsearch \
+        -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
+        --memory 536870900 \
+        docker.elastic.co/kibana/kibana:5.6.8
