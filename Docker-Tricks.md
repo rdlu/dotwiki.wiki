@@ -115,9 +115,10 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 ## Elasticsearch 5.6 with memory restrictions
 
     mkdir elastic5
-    docker run --name elastic5 \
+    docker run --name elastic5 -d \
         -p 9200:9200 -p 9300:9300 \
         -e discovery.type=single-node \
+        -e xpack.security.enabled=false \
         --mount type=bind,src=$PWD/elastic5,dst=/usr/share/elasticsearch/data \
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --label traefik.port=9200 \
