@@ -141,3 +141,10 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --memory 536870900 \
         docker.elastic.co/kibana/kibana:5.6.8
+
+## Dejavu (from appbase.io)
+
+    docker run -d \
+        --link elastic5:elasticsearch \
+        --label traefik.port=1358 \
+        appbaseio/dejavu
