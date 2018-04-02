@@ -152,7 +152,6 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 ## Metabase
 _Using PSQL as metabase db, getting some data from our app mysql db_
 
-    mkdir metabase-data
     docker run -d \
         -p 3500:3000 \
         --link mysql:mysql \
@@ -163,5 +162,4 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
         -e "MB_DB_USER=metabase" \
         -e "MB_DB_PASS=<password>" \
         -e "MB_DB_HOST=my-database-host" \
-        -v $PWD/metabase-data:/metabase-data -e "MB_DB_FILE=/metabase-data/metabase.db" \
         --name metabase metabase/metabase
