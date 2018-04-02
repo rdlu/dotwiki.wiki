@@ -150,11 +150,18 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
         appbaseio/dejavu
 
 ## Metabase
+_Using PSQL as metabase db, getting some data from our app mysql db_
 
     mkdir metabase-data
     docker run -d \
         -p 3500:3000 \
         --link mysql:mysql \
         -e "JAVA_TIMEZONE=Brazil/East" \
+        -e "MB_DB_TYPE=postgres" \
+        -e "MB_DB_DBNAME=metabase" \
+        -e "MB_DB_PORT=5432" \
+        -e "MB_DB_USER=<username>" \
+        -e "MB_DB_PASS=<password>" \
+        -e "MB_DB_HOST=my-database-host" \
         -v $PWD/metabase-data:/metabase-data -e "MB_DB_FILE=/metabase-data/metabase.db" \
         --name metabase metabase/metabase
