@@ -155,5 +155,6 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
     docker run -d \
         -p 3500:3000 \
         --link mysql:mysql \
+        -e "JAVA_TIMEZONE=Brazil/East" \
         -v $PWD/metabase-data:/metabase-data -e "MB_DB_FILE=/metabase-data/metabase.db" \
         --name metabase metabase/metabase
