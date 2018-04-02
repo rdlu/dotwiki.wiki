@@ -148,3 +148,12 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
         --link elastic5:elasticsearch \
         --label traefik.port=1358 \
         appbaseio/dejavu
+
+## Metabase
+
+    mkdir metabase-data
+    docker run -d \
+        -p 3000:3000 \
+        --link mysql:mysql \
+        -v $PWD/metabase-data:/metabase-data -e "MB_DB_FILE=/metabase-data/metabase.db" \
+        --name metabase metabase/metabase
