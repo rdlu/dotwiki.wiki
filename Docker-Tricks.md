@@ -160,7 +160,7 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
         -e "MB_DB_TYPE=postgres" \
         -e "MB_DB_DBNAME=metabase" \
         -e "MB_DB_PORT=5432" \
-        -e "MB_DB_USER=<username>" \
+        -e "MB_DB_USER=metabase" \
         -e "MB_DB_PASS=<password>" \
         -e "MB_DB_HOST=my-database-host" \
         -v $PWD/metabase-data:/metabase-data -e "MB_DB_FILE=/metabase-data/metabase.db" \
