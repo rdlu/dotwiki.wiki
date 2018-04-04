@@ -144,9 +144,9 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 
 ### Kibana external
 
-   docker run --name some-kibana -d \
-      -e ELASTICSEARCH_URL=http://some-elasticsearch:9200 \ 
-      docker.elastic.co/kibana/kibana:5.5
+    docker run --name some-kibana -d \
+       -e ELASTICSEARCH_URL=http://some-elasticsearch:9200 \ 
+       docker.elastic.co/kibana/kibana:5.5
 
 ## Dejavu (from appbase.io)
 
