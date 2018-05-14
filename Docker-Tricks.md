@@ -169,3 +169,9 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
         -e "MB_DB_PASS=<password>" \
         -e "MB_DB_HOST=my-database-host" \
         --name metabase metabase/metabase
+
+## Apache Zeppelin
+    docker run -d \
+       -p 8080:8080 \
+       --mount type=bind,src=$PWD/zeppelin,dst=/opt/zeppelin/notebook \
+       --name zeppelin xemuliam/zeppelin
