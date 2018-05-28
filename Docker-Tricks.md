@@ -178,6 +178,7 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
 
 ## Zendesk Maxwell
 
+    mkdir maxwell
     docker run -it --rm \
        -v $PWD/maxwell:/root/.aws \
        --name maxwell \
