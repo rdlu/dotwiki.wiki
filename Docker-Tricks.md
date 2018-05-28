@@ -191,7 +191,7 @@ Testing: I think it must be run from EC2 to get correct IAM permissions and send
        zendesk/maxwell \
        sh -c 'cp /app/kinesis-producer-library.properties.example /app/kinesis-producer-library.properties && echo "Region=$AWS_DEFAULT_REGION" >> /app/kinesis-producer-library.properties && bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=kinesis --kinesis_stream=$KINESIS_STREAM'
 
-
+### Testing locally
     docker run -it --rm \
        -v $PWD/maxwell:/root/.aws \
        --name maxwell \
