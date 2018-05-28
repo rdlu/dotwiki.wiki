@@ -177,6 +177,7 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
        --name zeppelin xemuliam/zeppelin
 
 ## Zendesk Maxwell
+Testing: I think it must be run from EC2 to get correct IAM permissions and send msgs to Kinesis. From localhost use stdout as producer to test.
 
     mkdir maxwell
     docker run -it --rm \
@@ -189,3 +190,15 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
        -e MYSQL_HOST=MySQL_Host \
        zendesk/maxwell \
        sh -c 'cp /app/kinesis-producer-library.properties.example /app/kinesis-producer-library.properties && echo "Region=$AWS_DEFAULT_REGION" >> /app/kinesis-producer-library.properties && bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=kinesis --kinesis_stream=$KINESIS_STREAM'
+
+
+    docker run -it --rm \
+       -v $PWD/maxwell:/root/.aws \
+       --name maxwell \
+       -e AWS_DEFAULT_REGION=us-east-1 \
+       -e KINESIS_STREAM=Kinesis_Stream \
+       -e MYSQL_USERNAME=MySQL_USER \
+       -e MYSQL_PASSWORD=MySQL_PW \
+       -e MYSQL_HOST=MySQL_Host \
+       zendesk/maxwell \
+       sh -c 'bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=stdout'
