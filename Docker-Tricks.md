@@ -195,10 +195,8 @@ Testing: I think it must be run from EC2 to get correct IAM permissions and send
     docker run -it --rm \
        -v $PWD/maxwell:/root/.aws \
        --name maxwell \
-       -e AWS_DEFAULT_REGION=us-east-1 \
-       -e KINESIS_STREAM=Kinesis_Stream \
-       -e MYSQL_USERNAME=MySQL_USER \
-       -e MYSQL_PASSWORD=MySQL_PW \
-       -e MYSQL_HOST=MySQL_Host \
+       -e MYSQL_USERNAME=root \
+       -e MYSQL_PASSWORD=LOCALHOST_PW \
+       -e MYSQL_HOST=127.0.0.1 \
        zendesk/maxwell \
        sh -c 'bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=stdout'
