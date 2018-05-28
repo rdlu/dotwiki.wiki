@@ -175,3 +175,17 @@ _Using PSQL as metabase db, getting some data from our app mysql db_
        -p 8080:8080 \
        --mount type=bind,src=$PWD/zeppelin,dst=/opt/zeppelin/notebook \
        --name zeppelin xemuliam/zeppelin
+
+## Zendesk Maxwell
+
+    docker run -it --rm \
+       -v $PWD/maxwell:/root/.aws \
+       --name maxwell \
+       -e AWS_DEFAULT_REGION=us-east-1 \
+       -e KINESIS_STREAM=Kinesis_Stream \
+       -e MYSQL_USERNAME=MySQL_USER \
+       -e MYSQL_PASSWORD=MySQL_PW \
+       -e MYSQL_HOST=MySQL_Host \
+       zendesk/maxwell \
+       sh -c 'cp /app/kinesis-producer-library.properties.example /app/kinesis-producer-library.properties && echo "Region=$AWS_DEFAULT_REGION" >> /app/kinesis-producer-library.properties
+ && bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=kinesis --kinesis_stream=$KINESIS_STREAM'
