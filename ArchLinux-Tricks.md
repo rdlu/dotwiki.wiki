@@ -2,7 +2,7 @@
 
     pacman -S r sagemath-jupyter python-ipykernel julia
     pikaur -S nteract-bin ihaskell-git
-    pacman -S gnuplot python-numpy python-pandas python-numexpr
+    pacman -S gnuplot python-numpy python-pandas python-numexpr python-pandas-datareader python-scipy python-openpyxl python-xlwt python-sqlalchemy python-matplotlib python-bottleneck
 
 # Dev Ops
 
