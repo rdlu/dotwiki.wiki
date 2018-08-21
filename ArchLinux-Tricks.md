@@ -1,3 +1,8 @@
+# Data Sci
+
+    pikaur -S r sagemath-jupyter python-ipykernel julia ihaskell-git
+    pikaur -S nteract-bin
+
 # Dev Ops
 
 ## Docker Related
