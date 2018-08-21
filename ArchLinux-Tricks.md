@@ -1,7 +1,8 @@
 # Data Sci
 
-    pikaur -S r sagemath-jupyter python-ipykernel julia ihaskell-git
-    pikaur -S nteract-bin
+    pacman -S r sagemath-jupyter python-ipykernel julia
+    pikaur -S nteract-bin ihaskell-git
+    pacman -S gnuplot python-numpy python-pandas python-numexpr
 
 # Dev Ops
 
