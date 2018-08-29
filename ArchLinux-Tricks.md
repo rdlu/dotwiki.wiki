@@ -3,7 +3,27 @@
     pacman -S r sagemath-jupyter python-ipykernel julia
     pikaur -S nteract-bin ihaskell-git
     pacman -S gnuplot python-numpy python-pandas python-numexpr python-pandas-datareader python-scipy python-openpyxl python-xlwt python-sqlalchemy python-matplotlib python-bottleneck mysql-python python-mysql-connector
- 
+
+## Psycopg2 for AWS Lambda
+
+    pacman -S postgresql-libs postgresql
+    cd ~/Downloads
+    wget http://initd.org/psycopg/tarballs/PSYCOPG-2-7/psycopg2-2.7.5.tar.gz
+    tar xf psycopg2
+    cd psycopg2-2.7.5/
+    gedit setup.cfg
+    
+Change setup.cfg *build_ext* section to that:
+
+    [build_ext]
+    define = 
+    pg_config = /usr/bin/pg_config
+    use_pydatetime = 1
+    mx_include_dir = 
+    have_ssl = 0
+    static_libpq = 1
+    libraries = ssl crypto
+
 # Dev Ops
 
 ## Docker Related
