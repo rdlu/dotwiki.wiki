@@ -9,7 +9,7 @@
     cd ~/Downloads
     pacman -S postgresql postgresql-libs
     wget http://initd.org/psycopg/tarballs/PSYCOPG-2-7/psycopg2-2.7.5.tar.gz
-    tar xf psycopg2
+    tar xf psycopg2-2.7.5.tar.gz
     cd psycopg2-2.7.5/
     sed -i 's/libpq.a/libpq.so/g' setup.py
     gedit setup.cfg
