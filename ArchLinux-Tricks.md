@@ -7,10 +7,11 @@
 ## Psycopg2 for AWS Lambda
 
     cd ~/Downloads
-    wget https://ftp.postgresql.org/pub/source/v10.5/postgresql-10.5.tar.bz2
+    pacman -S postgresql postgresql-libs
     wget http://initd.org/psycopg/tarballs/PSYCOPG-2-7/psycopg2-2.7.5.tar.gz
     tar xf psycopg2
     cd psycopg2-2.7.5/
+    sed -i 's/libpq.a/libpq.so/g' setup.py
     gedit setup.cfg
     
 Change setup.cfg *build_ext* section to that:
