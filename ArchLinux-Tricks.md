@@ -6,8 +6,8 @@
 
 ## Psycopg2 for AWS Lambda
 
-    pacman -S postgresql-libs postgresql
     cd ~/Downloads
+    wget https://ftp.postgresql.org/pub/source/v10.5/postgresql-10.5.tar.bz2
     wget http://initd.org/psycopg/tarballs/PSYCOPG-2-7/psycopg2-2.7.5.tar.gz
     tar xf psycopg2
     cd psycopg2-2.7.5/
