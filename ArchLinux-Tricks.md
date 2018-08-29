@@ -25,7 +25,11 @@ Change setup.cfg *build_ext* section to that:
     static_libpq = 1
     libraries = ssl crypto
 
-After that just run `python setup.py build`
+After that, we will finally build (3.7 is my python version, change that if you have a different one):
+
+    python setup.py build
+    cd build/lib.linux-x86_64-3.7
+    cp -R psycopg2/ ~/Projects/{MY_LAMBDA_PROJECT}/
 
 # Dev Ops
 
