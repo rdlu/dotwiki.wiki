@@ -25,6 +25,8 @@ Change setup.cfg *build_ext* section to that:
     static_libpq = 1
     libraries = ssl crypto
 
+After that just run `python setup.py build`
+
 # Dev Ops
 
 ## Docker Related
