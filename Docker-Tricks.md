@@ -137,7 +137,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 ## Kibana with proxy
 
     docker run --name kibana \
-        --link kibana:elastic \
+        --link elastic:elasticsearch \
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --memory 536870900 \
         docker.elastic.co/kibana/kibana:6.4.0
