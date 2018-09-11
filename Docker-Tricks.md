@@ -123,7 +123,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --label traefik.port=9200 \
         --memory 536870900 \
-        docker.elastic.co/elasticsearch/elasticsearch:6
+        docker.elastic.co/elasticsearch/elasticsearch
 
 # Other useful dockers
 
@@ -140,7 +140,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
         --link kibana:elastic \
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --memory 536870900 \
-        docker.elastic.co/kibana/kibana:6
+        docker.elastic.co/kibana/kibana
 
 ### Kibana external
 
