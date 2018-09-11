@@ -112,7 +112,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
               --memory 536870900 \
               mautic/mautic:fpm
 
-## Elasticsearch 5.6 with memory restrictions
+## Elasticsearch 6 with memory restrictions
 
     mkdir elastic
     docker run --name elastic -d \
@@ -136,11 +136,11 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 
 ## Kibana with proxy
 
-    docker run --name kibana5 \
-        --link elastic5:elasticsearch \
+    docker run --name kibana \
+        --link kibana:elastic \
         -e "ES_JAVA_OPTS=-Xms256m -Xmx256m" \
         --memory 536870900 \
-        docker.elastic.co/kibana/kibana:5.6.8
+        docker.elastic.co/kibana/kibana:6
 
 ### Kibana external
 
