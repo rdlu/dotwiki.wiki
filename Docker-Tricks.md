@@ -131,7 +131,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
     docker run -d --name timescaledb \
         -p 5442:5432 \
         -e POSTGRES_PASSWORD=password \
-        --mount type=bind,src=$PWD/timescale,dst=/var/lib/postgresql/data/ \
+        --mount type=bind,src=$PWD/timescale/data,dst=/var/lib/postgresql/data/ \
         timescale/timescaledb
 
 # Other useful dockers
