@@ -127,7 +127,7 @@ First time setup will be available at http://ghost.localhost/ghost/ and the blog
 
 ## TimescaleDB
 
-    mkdir timescale
+    mkdir -p timescale/data
     docker run -d --name timescaledb \
         -p 5442:5432 \
         -e POSTGRES_PASSWORD=password \
