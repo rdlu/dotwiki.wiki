@@ -2,7 +2,7 @@
 
     pacman -S r sagemath-jupyter python-ipykernel julia
     pikaur -S nteract-bin ihaskell-git python-fastparquet
-    pacman -S gnuplot python-numpy python-pandas python-numexpr python-pandas-datareader python-scipy python-openpyxl python-xlwt python-sqlalchemy python-matplotlib python-bottleneck mysql-python python-mysql-connector cython
+    pacman -S gnuplot python-numpy python-pandas python-numexpr python-pandas-datareader python-scipy python-openpyxl python-xlwt python-sqlalchemy python-matplotlib python-bottleneck mysql-python python-mysql-connector cython python-thrift
 
 ## Psycopg2 for AWS Lambda
 
