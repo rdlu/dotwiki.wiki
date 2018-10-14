@@ -13,7 +13,7 @@
 
 ## GPG
 
-nano ~/.gnupg/gpg-agent.conf
+    nano ~/.gnupg/gpg-agent.conf
 
 ```
 enable-ssh-support
