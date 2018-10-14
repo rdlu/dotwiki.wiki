@@ -1,11 +1,15 @@
 # Install
 
 ## Goodies
+
     sudo pacman -Suy
     sudo pacman -S yay
-    yay -S make patch ed fzf gcc albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka
-    yay -S thefuck nodenv rbenv ruby-build elixir fish tmux
-    yay -S adobe-source-sans-pro-fonts autoconf automake
+    yay -S thefuck nodenv rbenv ruby-build elixir fish tmux autoconf automake bison bind-tools fasd htop make patch ed fzf gcc
+
+### For desktops
+
+    yay -S adobe-source-sans-pro-fonts chromium clementine deluge firefox-developer-edition mosh
+    yay -S albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka mosh
 
 # Post setup
 
