@@ -55,7 +55,7 @@ SSH_AGENT_PID	DEFAULT=
 SSH_AUTH_SOCK	DEFAULT="${XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.ssh"
 ```
 
-keybase pgp export | gpg --import
+    keybase pgp export | gpg --import
 
 It needs a gpg key with 'A' alone.
 
