@@ -6,6 +6,13 @@
     yay -S thefuck nodenv rbenv ruby-build elixir
 
 # Post setup
+
+## TMUX & Dotfiles
+
+    cd
+    git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+    ln -s ~/.dotfiles/tmux.conf .tmux.conf
+
 ## Keybase
 
     keybase pgp export --secret | gpg --allow-secret-key-import --import
