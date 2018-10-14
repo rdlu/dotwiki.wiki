@@ -4,12 +4,12 @@
 
     sudo pacman -Suy
     sudo pacman -S yay
-    yay -S thefuck nodenv rbenv ruby-build elixir fish tmux autoconf automake bison bind-tools fasd htop make patch ed fzf gcc
+    yay -S thefuck nodenv rbenv ruby-build elixir fish tmux autoconf automake bison bind-tools fasd htop make patch ed fzf gcc mosh ruby tk yarn php php-fpm python-pip python-pillow python-numpy
 
 ### For desktops
 
-    yay -S adobe-source-sans-pro-fonts chromium clementine deluge firefox-developer-edition mosh
-    yay -S albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka mosh
+    yay -S adobe-source-sans-pro-fonts chromium clementine deluge firefox-developer-edition mosh otf-fira-code otf-fira-sans p7zip ttf-roboto ttf-ubuntu-font-family
+    yay -S albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka pinta simple-scan xsel python-pyusb
 
 # Post setup
 
