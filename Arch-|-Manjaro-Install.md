@@ -1,6 +1,10 @@
+# Install
+
+## Goodies
+
+    yay -S albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka
+
 # Post setup
 ## Keybase
 
-```
-keybase pgp export --secret | gpg --allow-secret-key-import --import
-```
+    keybase pgp export --secret | gpg --allow-secret-key-import --import
