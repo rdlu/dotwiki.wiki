@@ -2,7 +2,7 @@
 
 ## Goodies
 
-    yay -S make patch gcc albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka
+    yay -S make patch ed fzf gcc albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka
 
 # Post setup
 ## Keybase
