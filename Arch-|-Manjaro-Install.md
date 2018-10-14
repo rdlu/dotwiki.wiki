@@ -3,7 +3,7 @@
 ## Goodies
 
     yay -S make patch ed fzf gcc albert-lite atom-editor-bin visual-studio-code-bin ttf-iosevka
-    yay -S thefuck
+    yay -S thefuck nodenv rbenv
 
 # Post setup
 ## Keybase
