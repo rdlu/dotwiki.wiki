@@ -34,3 +34,11 @@ pinentry-program /usr/bin/pinentry-gnome3
 ```
 
     gpg -k --with-keygrip myemail@mykey
+   
+
+    nano .pam-environment
+
+```
+SSH_AGENT_PID	DEFAULT=
+SSH_AUTH_SOCK	DEFAULT="${XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.ssh"
+```
