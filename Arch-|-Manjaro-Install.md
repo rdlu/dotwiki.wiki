@@ -13,7 +13,7 @@
 
 ```
 %wheel ALL=(ALL) NOPASSWD: ALL
-rdlu ALL=(ALL) NOPASSWD: ALL
+rodrigo ALL=(ALL) NOPASSWD: ALL
 ```
 
 
