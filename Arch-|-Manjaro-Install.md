@@ -9,7 +9,7 @@
 
 ## Sudoers
 
-    sudo visudo -f /etc/sudoers.d/1-mine
+    sudo visudo -f /etc/sudoers.d/99-mine
 
 ```
 %wheel ALL=(ALL) NOPASSWD: ALL
