@@ -92,3 +92,7 @@ Go to your containers-data directory of preference (ex: /mnt/containers-data, /v
                 --label traefik.port=2368 \
                 --network traefik-net \
                 ghost:alpine
+
+# Others
+
+    SUDO_EDITOR=meld sudo -e /etc/file{,.pacnew}
