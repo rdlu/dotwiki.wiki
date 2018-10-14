@@ -14,6 +14,8 @@
     git clone https://github.com/rdlu/dotfiles.git .dotfiles
     ln -s ~/.dotfiles/tmux.conf .tmux.conf
     tmux source ~/.tmux.conf
+    ln -s ~/.dotfiles/fish/config.fish ~/.config/fish/config.fish
+    ln -s ~/.dotfiles/fish/fishfile ~/.config/fish/fishfile
 
 ## Keybase
 
