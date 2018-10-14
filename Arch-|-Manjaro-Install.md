@@ -7,6 +7,16 @@
 
 # Post setup
 
+## Sudoers
+
+    sudo nano /etc/sudoers.d/1-mine
+
+```
+%wheel ALL=(ALL) NOPASSWD: ALL
+rdlu ALL=(ALL) NOPASSWD: ALL
+```
+
+
 ## TMUX & Dotfiles
 
     cd
