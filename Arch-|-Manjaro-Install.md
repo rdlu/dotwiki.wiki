@@ -9,3 +9,17 @@
 ## Keybase
 
     keybase pgp export --secret | gpg --allow-secret-key-import --import
+
+
+## GPG
+
+nano ~/.gnupg/gpg-agent.conf
+
+```
+enable-ssh-support
+
+default-cache-ttl-ssh 10800
+max-cache-ttl-ssh 10800
+
+pinentry-program /usr/bin/pinentry-gnome3
+```
