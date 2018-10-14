@@ -11,6 +11,7 @@
 
     cd
     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+    git clone https://github.com/rdlu/dotfiles.git .dotfiles
     ln -s ~/.dotfiles/tmux.conf .tmux.conf
     tmux source ~/.tmux.conf
 
