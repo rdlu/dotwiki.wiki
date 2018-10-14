@@ -23,3 +23,5 @@ max-cache-ttl-ssh 10800
 
 pinentry-program /usr/bin/pinentry-gnome3
 ```
+
+    gpg -k --with-keygrip myemail@mykey
