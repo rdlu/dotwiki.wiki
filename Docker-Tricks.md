@@ -28,6 +28,7 @@ _Considering that $PWD is the base directory_
       --publish 80:80 \
       --mount type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock \
       --mount type=bind,source=$PWD/traefik/traefik.toml,target=/traefik.toml \
+      --mount type=bind,source=$PWD/traefik/acme.json,target=/acme.json \
       --label traefik.port=8080 \
       --label traefik.frontend.rule=Host:monitor.localhost \
       traefik \
