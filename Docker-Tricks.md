@@ -210,3 +210,11 @@ Testing: I think it must be run from EC2 to get correct IAM permissions and send
        -e MYSQL_HOST=127.0.0.1 \
        zendesk/maxwell \
        sh -c 'bin/maxwell --user=$MYSQL_USERNAME --password=$MYSQL_PASSWORD --host=$MYSQL_HOST --producer=stdout'
+
+## Dremio
+
+    docker run -p 9047:9047 \
+       -p 31010:31010 -p 45678:45678 \
+       --label traefik.port=9047 \
+       --mount type=bind,src=$PWD/dremio/data,dst=/opt/dremio/data/ \
+       dremio/dremio-oss
