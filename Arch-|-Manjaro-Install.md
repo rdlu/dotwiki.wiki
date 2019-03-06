@@ -63,7 +63,7 @@ SSH_AUTH_SOCK	DEFAULT="${XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.ssh"
 
     keybase pgp export | gpg --import
 
-It needs a gpg key with 'A' alone.
+It needs a gpg key with 'A' alone. And must be present at `ls -lah ~/.gnupg/private-keys-v1.d/`
 
     nano .gnupg/sshcontrol
 
