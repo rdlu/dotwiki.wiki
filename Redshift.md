@@ -1,4 +1,4 @@
-# Grant access forever to a group/user
+## Grant access forever to a group/user
 
     -- Create Read-Only Group     
     CREATE GROUP ro_group;
@@ -21,7 +21,17 @@
     -- Revoke CREATE privileges from group
     REVOKE CREATE ON SCHEMA "ro_schema" FROM GROUP ro_group;
 
-# Date Cycles Table
+## Testing sorting keys
+
+create table datasci.test_table_compound
+compound sortkey (created_at, id)
+as select * from public.test_table;
+
+create table datasci.test_table_interleaved
+interleaved sortkey (created_at, id)
+as select * from public.test_table;
+
+## Date Cycles Table
 
 If you have some legacy queries using this: https://use-the-index-luke.com/blog/2011-07-30/mysql-row-generator
 
