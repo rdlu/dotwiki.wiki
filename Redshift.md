@@ -23,13 +23,13 @@
 
 ## Testing sorting keys
 
-create table datasci.test_table_compound
-compound sortkey (created_at, id)
-as select * from public.test_table;
+    create table datasci.test_table_compound
+    compound sortkey (created_at, id)
+    as select * from public.test_table;
 
-create table datasci.test_table_interleaved
-interleaved sortkey (created_at, id)
-as select * from public.test_table;
+    create table datasci.test_table_interleaved
+    interleaved sortkey (created_at, id)
+    as select * from public.test_table;
 
 ## Date Cycles Table
 
