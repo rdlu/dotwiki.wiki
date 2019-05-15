@@ -1,3 +1,26 @@
+# Grant access forever to a group/user
+
+    -- Create Read-Only Group     
+    CREATE GROUP ro_group;
+
+    -- Create User
+    CREATE USER ro_user WITH password PASSWORD;
+
+    -- Add User to Read-Only Group
+    ALTER GROUP ro_group ADD USER ro_user;
+
+    -- Grant Usage permission to Read-Only Group to specific Schema
+    GRANT USAGE ON SCHEMA "ro_schema" TO GROUP ro_group;
+
+    -- Grant Select permission to Read-Only Group to specific Schema
+    GRANT SELECT ON ALL TABLES IN SCHEMA "ro_schema" TO GROUP ro_group;
+
+    -- Alter Default Privileges to maintain the permissions on new tables
+    ALTER DEFAULT PRIVILEGES IN SCHEMA "ro_schema" GRANT SELECT ON TABLES TO GROUP ro_group;
+
+    -- Revoke CREATE privileges from group
+    REVOKE CREATE ON SCHEMA "ro_schema" FROM GROUP ro_group;
+
 # Date Cycles Table
 
 If you have some legacy queries using this: https://use-the-index-luke.com/blog/2011-07-30/mysql-row-generator
@@ -23,3 +46,7 @@ You can use the same in redshift (I have hundreds of queries), then later you ca
     CREATE OR REPLACE VIEW generator_256
     AS SELECT ( ( hi.n << 4 ) | lo.n ) AS n
      FROM generator_16 lo, generator_16 hi;
+
+Yeah, this causes a lot of problems the same with generators. So don't use it. The most prosperous way to do that is to to use an external script to generate the data (I've used py+pandas to insert weekly and monthly data).
+
+
