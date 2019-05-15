@@ -31,6 +31,8 @@
     interleaved sortkey (created_at, id)
     as select * from public.test_table;
 
+This copy for me over a million rows tables works pretty fast (< 1 minute), so it's worthy to copy some optimized tables.
+
 ## Date Cycles Table
 
 If you have some legacy queries using this: https://use-the-index-luke.com/blog/2011-07-30/mysql-row-generator
