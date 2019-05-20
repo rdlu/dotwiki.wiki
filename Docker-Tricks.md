@@ -219,3 +219,12 @@ Testing: I think it must be run from EC2 to get correct IAM permissions and send
        --label traefik.port=9047 \
        --mount type=bind,src=$PWD/dremio/data,dst=/opt/dremio/data/ \
        dremio/dremio-oss
+
+## Apache Airflow
+
+    mkdir airflow
+    docker run -d \
+      --name airflow \
+      --mount type=bind,src=$PWD/dags,dst=/usr/local/airflow/dags \
+      --label traefik.port=8080 \
+      apache/airflow
