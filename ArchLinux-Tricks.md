@@ -96,3 +96,13 @@ Go to your containers-data directory of preference (ex: /mnt/containers-data, /v
 # Others
 
     SUDO_EDITOR=meld sudo -e /etc/file{,.pacnew}
+
+# Destkop
+
+## Firefox Text fields: Using dark themes with Gnome
+
+Create a new value using `about:config`:
+
+The preference name is `widget.content.gtk-theme-override` using the value `Adwaita:light`.
+
+Adwaita must be present, KDE users can rely on `breeze`.
