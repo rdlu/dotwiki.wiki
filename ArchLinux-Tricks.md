@@ -120,9 +120,10 @@ It respects HiDPI for instance.
     cp /usr/share/applications/firefox.desktop ~/.local/share/applications/
     sed -i 's/Exec=/Exec=env MOZ_ENABLE_WAYLAND=1 /g' ~/.local/share/applications/firefox.desktop
 
-## Undo
-   rm ~/.local/share/applications/firefox*
+### Undo
+    rm ~/.local/share/applications/firefox*
 
+### Video Hardware Force Acceleration 
 If your video playback is slow, change in `about:config` this setting:
     `layers.acceleration.force-enabled` to `true`
 It works just fine on my three main computers (AMD A8 with open source radeon/mesa; Intel i5 with iGPU and mesa; Intel i7 with nVidia GTX 1050Ti and proprietary nvidia)
