@@ -4,6 +4,25 @@
     pikaur -S nteract-bin ihaskell-git python-fastparquet
     pacman -S gnuplot python-numpy python-pandas python-numexpr python-pandas-datareader python-scipy python-openpyxl python-xlwt python-sqlalchemy python-matplotlib python-bottleneck mysql-python python-mysql-connector cython python-thrift
 
+## nvidia-container-runtime 
+
+running nvidia by default as runtime - for docker compose
+
+    yay -S nvidia-container-runtime
+    sudo tee /etc/docker/daemon.json <<EOF
+    {
+        "default-runtime": "nvidia",
+        "runtimes": {
+            "nvidia": {
+                "path": "/usr/bin/nvidia-container-runtime",
+                "runtimeArgs": []
+             }
+         }
+     }
+     EOF
+     sudo systemctl daemon-reload
+     sudo systemctl restart docker
+
 ## Psycopg2 for AWS Lambda
 
     cd ~/Downloads
