@@ -5,6 +5,7 @@
     sudo pacman -Suy
     sudo pacman -S yay
     yay -S thefuck nodenv rbenv ruby-build elixir fish tmux autoconf automake bison bind-tools fasd htop make patch ed fzf gcc mosh ruby tk yarn php php-fpm python-pip python-pillow python-numpy nfs-utils lsof strace
+    yay -S tldr
 
 ### For desktops
 
