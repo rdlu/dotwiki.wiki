@@ -22,7 +22,7 @@ running nvidia by default as runtime - for docker compose
      EOF
      sudo systemctl daemon-reload
      sudo systemctl restart docker
-     docker run nvidia/cuda:10.1-base nvidia-sm
+     docker run nvidia/cuda:10.1-base nvidia-smi
 
 ## Psycopg2 for AWS Lambda
 
