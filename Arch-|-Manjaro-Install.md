@@ -74,4 +74,5 @@ It needs a gpg key with 'A' alone. And must be present at `ls -lah ~/.gnupg/priv
 
  - OR - 
 
+
      ls ~/.gnupg/private-keys-v1.d/ | sed s/.key// >> ~/.gnupg/sshcontrol
