@@ -55,7 +55,7 @@ pinentry-program /usr/bin/pinentry-gnome3
     gpg -k --with-keygrip myemail@mykey
    
 
-    nano .pam-environment
+    micro ~/.pam-environment
 
 ```
 SSH_AGENT_PID	DEFAULT=
@@ -66,7 +66,7 @@ SSH_AUTH_SOCK	DEFAULT="${XDG_RUNTIME_DIR}/gnupg/S.gpg-agent.ssh"
 
 It needs a gpg key with 'A' alone. And must be present at `ls -lah ~/.gnupg/private-keys-v1.d/`
 
-    nano .gnupg/sshcontrol
+    micro ~/.gnupg/sshcontrol
 
 ```
 9E927A9ACC449DA40C07BEB28F53C69D132ACF67
