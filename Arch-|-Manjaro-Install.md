@@ -71,3 +71,7 @@ It needs a gpg key with 'A' alone. And must be present at `ls -lah ~/.gnupg/priv
 ```
 9E927A9ACC449DA40C07BEB28F53C69D132ACF67
 ```
+
+ - OR - 
+
+    ls ~/.gnupg/private-keys-v1.d/ | sed s/.key// >> ~/.gnupg/sshcontrol
