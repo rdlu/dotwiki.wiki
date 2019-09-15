@@ -119,6 +119,10 @@ Go to your containers-data directory of preference (ex: /mnt/containers-data, /v
 
 # Destkop
 
+## Bluetooth AD2P not working with Gnome
+
+Try: `yay -S pulseaudio-bluetooth-a2dp-gdm-fix`
+
 ## Firefox Text fields: Using dark themes with Gnome
 
 Create a new value using `about:config`:
