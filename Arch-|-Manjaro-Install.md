@@ -1,5 +1,10 @@
 # Install
 
+## Rank mirrors
+### ArchLinux
+
+    curl -s "https://www.archlinux.org/mirrorlist/?country=BR&use_mirror_status=on" | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 -
+
 ## Goodies
 
     sudo pacman -Suy
