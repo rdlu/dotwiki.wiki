@@ -8,7 +8,7 @@ DBUS and SETCAP are not installed by default on GCE Debian
 
     echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 
-    sudo apt-get update && sudo apt-get install -y yarn nodejs dbus libcap2-bin
+    sudo apt-get update && sudo apt-get install -y yarn nodejs dbus libcap2-bin wget
 
 ### Update Practices
 `sudo apt update && sudo apt upgrade` weekly
