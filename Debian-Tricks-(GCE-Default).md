@@ -2,7 +2,7 @@
 ## Node + Yarn + Requisites
 DBUS and SETCAP are not installed by default on GCE Debian
 
-    curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+    curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 
     curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 
