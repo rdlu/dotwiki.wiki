@@ -169,5 +169,7 @@ Using dhclient as dhcp backend, your NetworkManager.conf should be modified as b
 
 I've been using this setup and it works fine.
 
-echo 'addn-hosts=/etc/hosts' > /etc/NetworkManager/dnsmasq.d/hosts.conf 
-sudo systemctl restart NetworkManager
+    sudo tee /etc/NetworkManager/dnsmasq.d/hosts.conf <<EOF
+    addn-hosts=/etc/hosts
+    EOF  
+    sudo systemctl restart NetworkManager
