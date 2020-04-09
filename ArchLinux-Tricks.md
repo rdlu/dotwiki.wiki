@@ -158,7 +158,7 @@ It works just fine on my three main computers (AMD A8 with open source radeon/me
 
 Instead of relying on NetworkManager internal dhcp, you should use external dhcp client such as dhclient
 
-# pacman -S dhclient
+`sudo pacman -S dhclient dnsmasq`
 
 Using dhclient as dhcp backend, your NetworkManager.conf should be modified as below
 
