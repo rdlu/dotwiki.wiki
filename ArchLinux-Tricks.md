@@ -151,3 +151,20 @@ It respects HiDPI for instance.
 If your video playback is slow, change in `about:config` this setting:
     `layers.acceleration.force-enabled` to `true`
 It works just fine on my three main computers (AMD A8 with open source radeon/mesa; Intel i5 with iGPU and mesa; Intel i7 with nVidia GTX 1050Ti and proprietary nvidia)
+
+# DNS (dnsmasq caching + network manager)
+
+
+
+Instead of relying on NetworkManager internal dhcp, you should use external dhcp client such as dhclient
+
+# pacman -S dhclient
+
+Using dhclient as dhcp backend, your NetworkManager.conf should be modified as below
+
+    [main]
+    plugins=keyfile
+    dhcp=dhclient
+    dns=dnsmasq
+
+I've been using this setup and it works fine.
