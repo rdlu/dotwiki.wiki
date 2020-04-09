@@ -168,3 +168,6 @@ Using dhclient as dhcp backend, your NetworkManager.conf should be modified as b
     dns=dnsmasq
 
 I've been using this setup and it works fine.
+
+echo 'addn-hosts=/etc/hosts' > /etc/NetworkManager/dnsmasq.d/hosts.conf 
+sudo systemctl restart NetworkManager
