@@ -81,3 +81,7 @@ OR -
 
 
     ls ~/.gnupg/private-keys-v1.d/ | sed s/.key// >> ~/.gnupg/sshcontrol
+
+If you are getting errors like `error fetching identities: agent refused operation` then you need to remove offending keys that are not **A**uthorization keys.
+
+You can check with `gpg --list-keys --with-keygrip`
